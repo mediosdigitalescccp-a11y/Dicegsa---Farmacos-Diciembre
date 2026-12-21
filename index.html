@@ -310,7 +310,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   <footer class="foot"><div class="conf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2" fill="none" stroke="#e8622c" stroke-width="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="#e8622c" stroke-width="2"/><circle cx="12" cy="15.5" r="1.4" fill="#e8622c"/></svg><p><b>Información confidencial.</b> Propiedad de CCCP UM Nicaragua. Uso interno; no distribuir sin autorización.</p></div></footer>
 </main>
 
-<script src="datos.js?v=202612191000"></script>
+<script src="datos.js?v=2026122102"></script>
 <script>
 (() => {
   const D = window.DG_DATA;
@@ -433,7 +433,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
       Listerine: () => [
         corta ? ['Arranque de diciembre', col, `En ${m.T.dias} días, Listerine ya alcanza <b>${F.int(m.alcance)}</b> usuarios, el <b>${F.pct(m.alcance / KPI.alcance)}</b> del KPI, con una frecuencia de <b>${F.d2(m.frecuencia)}</b> y un CPM de <b>${F.usd(m.cpm)}</b>.`, of.kpid]
           : ['Recordación construida', col, `Listerine superó su KPI con <b>${F.int(m.alcance)}</b> usuarios (${F.pct(m.alcance / KPI.alcance)}) y una frecuencia de <b>${F.d2(m.frecuencia)}</b>: cada usuario vio el mensaje más de dos veces, la base para instalar el hábito de enjuague.`, of.kpi],
-        corta ? ['Interés en ascenso', 'var(--navy)', `El CTR pasó de <b>${pct2(ctrD(dA))}</b> el primer día a <b>${pct2(ctrD(dZ))}</b> el ${F.fecha(dZ.fecha)}: el interés por Listerine crece a medida que se acerca el fin de semana de salidas.`, of.int]
+        corta ? ['Interés en ascenso', 'var(--navy)', `El CTR pasó de <b>${pct2(ctrD(dA))}</b> el primer día a <b>${pct2(ctrD(dZ))}</b> el ${F.fecha(dZ.fecha)}: el interés por Listerine crece a medida que avanza la temporada de salidas de fin de año.`, of.int]
           : ['Rutina de la semana', 'var(--navy)', `De martes a jueves se concentró el <b>${F.pct(mid)}</b> de las impresiones y el <b>${F.pct(midC)}</b> de los clics: Listerine conecta con la rutina laboral, cuando el aliento fresco acompaña reuniones y almuerzos.`, 'Reforzar de martes a jueves en horarios de almuerzo con el mensaje de aliento fresco para la jornada.'],
         [hom >= .51 ? 'Público joven y masculino' : 'Público joven', 'var(--navy)', `Listerine llega a un público ${hom >= .5 ? 'mayoritariamente masculino' : 'equilibrado'} (<b>${F.pct(hom)}</b> hombres) y joven: el <b>${F.pct(jv)}</b> tiene entre 18 y 34 años, la etapa de citas, salidas y primeras entrevistas.`, `Conectar Listerine con sus momentos de uso: ${MOM[m.marca]}.`],
         ['Mensaje ganador', col, `<b>${nv(best.n)}</b> ${best === v[0] ? `lidera la entrega con el <b>${F.pct(v[0].imp / tv)}</b> de las impresiones y también` : 'es la versión que'} logra la mejor respuesta, con <b>${nf(2).format(er(best))}</b> interacciones por cada mil impresiones.`, of.cre],
