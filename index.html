@@ -419,6 +419,49 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
         cre: 'Llevar a la próxima pieza el mensaje de la versión con mejor respuesta, con escenas reales de deporte.',
         cob: (dep) => `Llegar a ${dep} con mensajes de deporte local y presencia en farmacias.` } };
     const of = OPF[m.marca] || {};
+    // Hallazgos propios de cada marca
+    const DOW = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const dw = {}; m.diario.forEach((r) => { const k = new Date(r.fecha + 'T12:00:00').getDay(); const o = dw[k] ||= { i: 0, c: 0, n: 0 }; o.i += r.impresiones; o.c += r.clics || 0; o.n += r.interacciones || 0; });
+    const dws = Object.entries(dw).filter(([, o]) => o.i > 0), bestC = dws.sort((a, b) => b[1].c / b[1].i - a[1].c / a[1].i)[0], bestN = [...dws].sort((a, b) => b[1].n / b[1].i - a[1].n / a[1].i)[0];
+    const mid = [2, 3, 4].reduce((s, k) => s + ((dw[k] || {}).i || 0), 0) / i, midC = [2, 3, 4].reduce((s, k) => s + ((dw[k] || {}).c || 0), 0) / (cl || 1);
+    const dOrd = [...m.diario].sort((a, b) => a.fecha < b.fecha ? -1 : 1), dA = dOrd[0], dZ = dOrd[dOrd.length - 1], ctrD = (r) => r.impresiones ? (r.clics || 0) / r.impresiones * 100 : 0;
+    const hom = ((g.find((r) => r.segmento === 'Hombre') || {}).valor || 0) / gt, e1824 = (ed.find((r) => r.segmento === '18-24') || { valor: 0 }).valor / et;
+    const regSh = (re) => sum(reg.filter((r) => re.test(r.segmento)), 'valor') / rt, norte = regSh(/^(Matagalpa|Estelí|Nueva Segovia|Jinotega|Madriz)$/), occ = regSh(/^(León|Chinandega)$/);
+    const corta = m.T.dias <= 7, best = v.length > 1 && er(v[1]) > er(v[0]) ? v[1] : v[0], wa = plat('WhatsApp'), igp = plat('Instagram');
+    const pct2 = (x) => nf(2).format(x) + '%';
+    const BRF = {
+      Listerine: () => [
+        corta ? ['Arranque de diciembre', col, `En ${m.T.dias} días, Listerine ya alcanza <b>${F.int(m.alcance)}</b> usuarios, el <b>${F.pct(m.alcance / KPI.alcance)}</b> del KPI, con una frecuencia de <b>${F.d2(m.frecuencia)}</b> y un CPM de <b>${F.usd(m.cpm)}</b>.`, of.kpid]
+          : ['Recordación construida', col, `Listerine superó su KPI con <b>${F.int(m.alcance)}</b> usuarios (${F.pct(m.alcance / KPI.alcance)}) y una frecuencia de <b>${F.d2(m.frecuencia)}</b>: cada usuario vio el mensaje más de dos veces, la base para instalar el hábito de enjuague.`, of.kpi],
+        corta ? ['Interés en ascenso', 'var(--navy)', `El CTR pasó de <b>${pct2(ctrD(dA))}</b> el primer día a <b>${pct2(ctrD(dZ))}</b> el ${F.fecha(dZ.fecha)}: el interés por Listerine crece a medida que se acerca el fin de semana de salidas.`, of.int]
+          : ['Rutina de la semana', 'var(--navy)', `De martes a jueves se concentró el <b>${F.pct(mid)}</b> de las impresiones y el <b>${F.pct(midC)}</b> de los clics: Listerine conecta con la rutina laboral, cuando el aliento fresco acompaña reuniones y almuerzos.`, 'Reforzar de martes a jueves en horarios de almuerzo con el mensaje de aliento fresco para la jornada.'],
+        [hom >= .51 ? 'Público joven y masculino' : 'Público joven', 'var(--navy)', `Listerine llega a un público ${hom >= .5 ? 'mayoritariamente masculino' : 'equilibrado'} (<b>${F.pct(hom)}</b> hombres) y joven: el <b>${F.pct(jv)}</b> tiene entre 18 y 34 años, la etapa de citas, salidas y primeras entrevistas.`, `Conectar Listerine con sus momentos de uso: ${MOM[m.marca]}.`],
+        ['Mensaje ganador', col, `<b>${nv(best.n)}</b> ${best === v[0] ? `lidera la entrega con el <b>${F.pct(v[0].imp / tv)}</b> de las impresiones y también` : 'es la versión que'} logra la mejor respuesta, con <b>${nf(2).format(er(best))}</b> interacciones por cada mil impresiones.`, of.cre],
+        ['Facebook como conversación', 'var(--cyan)', `Facebook concentra el <b>${F.pct(plat('Facebook'))}</b> de las impresiones y casi todas las interacciones; Instagram y WhatsApp suman el <b>${F.pct(igp + wa)}</b> como alcance complementario.`, of.pla],
+        ['Presencia en el norte', 'var(--cyan)', `Matagalpa, Estelí, Nueva Segovia y Jinotega suman el <b>${F.pct(norte)}</b> del alcance: Listerine llega más allá del Pacífico, mientras ${yy(dep)} encabezan el alcance fuera de Managua.`, of.cob(yy(dep))]
+      ],
+      Lubriderm: () => [
+        corta ? ['Arranque de diciembre', col, `En ${m.T.dias} días, Lubriderm ya alcanza <b>${F.int(m.alcance)}</b> usuarios, el <b>${F.pct(m.alcance / KPI.alcance)}</b> del KPI, con un CPM de <b>${F.usd(m.cpm)}</b> y una frecuencia de <b>${F.d2(m.frecuencia)}</b>.`, of.kpid]
+          : ['Cobertura que supera la meta', col, `Lubriderm alcanzó <b>${F.int(m.alcance)}</b> usuarios, el <b>${F.pct(m.alcance / KPI.alcance)}</b> de su KPI, con una frecuencia de <b>${F.d2(m.frecuencia)}</b> y un CPM de <b>${F.usd(m.cpm)}</b>.`, of.kpi],
+        ['Intención de compra', 'var(--navy)', `Lubriderm ${corta ? 'suma' : 'sumó'} <b>${F.int(cl)}</b> clics, ${cl >= 2 * m.T.inter ? 'el doble de sus interacciones' : 'más que sus interacciones'}, con un CTR de <b>${pct2(cl / i * 100)}</b>: la audiencia busca conocer el producto y dónde comprarlo.`, of.int],
+        corta ? ['Clics en crecimiento', col, `El CTR pasó de <b>${pct2(ctrD(dA))}</b> el ${F.fecha(dA.fecha)} a <b>${pct2(ctrD(dZ))}</b> el ${F.fecha(dZ.fecha)}: el interés crece con la búsqueda de regalos de cuidado personal.`, 'Destacar Lubriderm como regalo y reforzar el llamado a la compra en los días previos a Navidad.']
+          : ['Mejor día para convertir', col, `El ${DOW[bestC[0]]} es el día con más clics por impresión (<b>${nf(2).format(bestC[1].c / bestC[1].i * 1000)}</b> por cada mil), cuando la audiencia planifica sus compras de cuidado personal.`, `Reforzar la inversión de Lubriderm los ${DOW[bestC[0]]} con el llamado a comprar en farmacia.`],
+        ['Cuidado de la piel en pareja', 'var(--navy)', `El alcance se reparte entre <b>${F.pct(muj)}</b> mujeres y <b>${F.pct(hom)}</b> hombres, con el <b>${F.pct(jv)}</b> entre 18 y 34 años: la hidratación ya es parte de la rutina de ambos.`, `Conectar Lubriderm con sus momentos de uso: ${MOM[m.marca]}.`],
+        ['Versión con más respuesta', col, `<b>${nf(2).format(er(best))}</b> interacciones por cada mil impresiones en <b>${nv(best.n)}</b>${best !== v[0] ? `, mientras ${nv(v[0].n)} aporta el volumen con el <b>${F.pct(v[0].imp / tv)}</b> de la entrega` : `, que además concentra el <b>${F.pct(v[0].imp / tv)}</b> de la entrega`}.`, of.cre],
+        ['WhatsApp y el Pacífico', 'var(--cyan)', `WhatsApp aporta el <b>${F.pct(wa)}</b> de la cobertura y ${yy(dep)} lideran el alcance fuera de Managua, donde Lubriderm suma presencia más allá de la capital.`, of.cob(yy(dep))]
+      ],
+      'Hipoglós Sport': () => [
+        corta ? ['Arranque de diciembre', col, `En ${m.T.dias} días, Hipoglós Sport ya alcanza <b>${F.int(m.alcance)}</b> usuarios, el <b>${F.pct(m.alcance / KPI.alcance)}</b> del KPI, con un CPM de <b>${F.usd(m.cpm)}</b>.`, of.kpid]
+          : ['Presencia de una marca nueva', col, `Desde su inicio el ${F.fecha(m.T.desde)}, Hipoglós Sport alcanzó <b>${F.int(m.alcance)}</b> usuarios, el <b>${F.pct(m.alcance / KPI.alcance)}</b> del KPI, con una frecuencia de <b>${F.d2(m.frecuencia)}</b> para dar a conocer el producto.`, of.kpi],
+        ['Público deportista', 'var(--navy)', `El grupo de 18 a 24 años representa el <b>${F.pct(e1824)}</b> del alcance y el reparto entre hombres (<b>${F.pct(hom)}</b>) y mujeres es parejo: el perfil activo que entrena y hace deporte.`, `Conectar Hipoglós Sport con sus momentos de uso: ${MOM[m.marca]}.`],
+        corta ? ['Día de mayor respuesta', col, `El ${DOW[bestN[0]]} registró la mayor respuesta, con <b>${nf(2).format(bestN[1].n / bestN[1].i * 1000)}</b> interacciones por cada mil impresiones, en plena rutina de entrenamiento.`, 'Programar refuerzos de inversión los días de entrenamiento con contenido de rutina deportiva.']
+          : ['Días de entrenamiento', col, `El ${DOW[bestN[0]]} es el día con más interacciones por impresión (<b>${nf(2).format(bestN[1].n / bestN[1].i * 1000)}</b> por cada mil): Hipoglós Sport conecta con la rutina deportiva de la semana.`, `Reforzar la inversión los ${DOW[bestN[0]]} y los fines de semana deportivos con escenas de entrenamiento.`],
+        ['Mensaje con más respuesta', col, `<b>${nv(best.n)}</b> logra <b>${nf(2).format(er(best))}</b> interacciones por cada mil impresiones${best !== v[0] ? `, mientras ${nv(v[0].n)} aporta el volumen con el <b>${F.pct(v[0].imp / tv)}</b> de la entrega` : ''}.`, of.cre],
+        ['Interés por el producto', 'var(--navy)', `Hipoglós Sport ${corta ? 'suma' : 'sumó'} <b>${F.int(cl)}</b> clics y <b>${F.int(m.T.inter)}</b> interacciones: una base de interés para un producto que recién se presenta a su público.`, of.int],
+        ['Fuerza en el norte y occidente', 'var(--cyan)', `El norte (Matagalpa, Estelí, Nueva Segovia y Jinotega) suma el <b>${F.pct(norte)}</b> del alcance y León y Chinandega el <b>${F.pct(occ)}</b>: Hipoglós Sport llega a zonas de alta actividad al aire libre.`, of.cob(yy(dep))]
+      ]
+    };
+    if (BRF[m.marca]) return BRF[m.marca]();
     return [
       ['Resultados contra KPI', col, m.alcance >= KPI.alcance ? `${m.marca} superó su meta: <b>${F.int(m.alcance)}</b> usuarios alcanzados, el <b>${F.pct(m.alcance / KPI.alcance)}</b> del KPI, y <b>${F.int(i)}</b> impresiones, con un CPM eficiente de <b>${F.usd(m.cpm)}</b>.` : `En sus primeros ${m.T.dias} días, ${m.marca} ya alcanza <b>${F.int(m.alcance)}</b> usuarios, el <b>${F.pct(m.alcance / KPI.alcance)}</b> del KPI de alcance, con un CPM eficiente de <b>${F.usd(m.cpm)}</b> y <b>${F.int(i)}</b> impresiones.`,
         m.alcance >= KPI.alcance ? of.kpi : of.kpid],
